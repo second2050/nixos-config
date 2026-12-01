@@ -40,12 +40,6 @@
   hardware = {
     asahi = {
       enable = true;
-      peripheralFirmwareDirectory = pkgs.requireFile {
-        name = "apple-silicon-vendorfw-ringo";
-        url = "file:///boot/vendorfw";
-        sha256 = "04a3h5fsbwf0dhsgnr2kpppsxad89gamks0yjg83i6gqdbz2b5di";
-        hashMode = "recursive";
-      };
       avd = {
         enable = true;
         codecs = [ "all" ];
