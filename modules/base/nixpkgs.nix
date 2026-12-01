@@ -21,8 +21,8 @@
           src = final.fetchFromGitHub {
             owner = "contour-terminal";
             repo = "contour";
-            rev = "8c3afaa0c902ab2ea8f979c0060ffc26342c5400";
-            hash = "sha256-0gsuhxiMY1XMWwcg0F9NSFOd3ZaOPSxiHJUZk3S+v6k=";
+            rev = "98f3d60eb5aac1afd45aa25602a09b773cbbed3f";
+            hash = "sha256-2mH/BlEnJLms++KniZNaZLDSl5JEpa8i2NLYdrm9oH8=";
           };
           patches = [ ];
           cmakeFlags = prev.contour.cmakeFlags ++ [
