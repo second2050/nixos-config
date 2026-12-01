@@ -138,8 +138,13 @@ in
 
     # enable usage of run0
     security = {
-      pam.services.systemd-run0 = mkDefault { };
       polkit.enable = true;
+      sudo.enable = false;
+      sudo-rs.enable = false;
+      run0 = {
+        enable = true;
+        sudo-shim.enable = true;
+      };
     };
 
     # networking
@@ -257,7 +262,7 @@ in
       description = cfg.user.fullname;
       isNormalUser = true;
       extraGroups = [
-        "wheel" # Enable ‘sudo’ for the user.
+        "wheel" # set user as admin
         "networkmanager"
         "scanner"
         "lp"
