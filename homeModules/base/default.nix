@@ -23,10 +23,10 @@ in
     mommy
     mosh
     ncdu
-    nix-output-monitor
     pokemon-colorscripts
     python3
     ripgrep
+    rom
     starship
     teamtype
     trash-cli
