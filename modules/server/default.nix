@@ -8,7 +8,6 @@ let
   inherit (lib)
     mkEnableOption
     mkIf
-    mkOption
     mkOverride
     ;
   cfg = config.karui.server;
@@ -16,9 +15,6 @@ in
 {
   options.karui.server = {
     enable = mkEnableOption "karui’s server configuration";
-    cockpitAddresses = mkOption {
-      default = [ ];
-    };
   };
   config = mkIf (cfg.enable) {
     virtualisation = {
