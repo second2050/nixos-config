@@ -78,7 +78,6 @@ in
           hostName = "onryo-rosetta-builder";
           systems = [
             "aarch64-linux"
-            "x86_64-linux"
           ];
           maxJobs = 8;
           supportedFeatures = [
@@ -189,7 +188,7 @@ in
     };
     environment.etc."NetworkManager/certs/dfn-eduroam.crt" = {
       source = dfn_eduroam_root;
-      mode = "0666";
+      mode = "symlink";
     };
 
     # time, date and i18n
@@ -302,6 +301,6 @@ in
         NH_ELEVATION_STRATEGY = "run0"; # set nh to use run0 instead of sudo
       };
     };
-    services.getty.greetingLine = "[1;96mNixOS ${config.system.nixos.release} (${config.system.nixos.codeName}) [0m on \\m [\\l]"; # first line on getty login
+    services.getty.greetingLine = "[1;96mNixOS ${config.system.nixos.release} (${config.system.nixos.codeName})[0m on \\m [\\l]"; # first line on getty login
   };
 }
