@@ -28,13 +28,7 @@
   # enable modules
   karui = {
     base.enable = true;
-    server = {
-      enable = true;
-      cockpitAddresses = [
-        "10.20.50.8"
-        "[fd6b:6172:7569:2000::8]"
-      ];
-    };
+    server.enable = true;
   };
 
   # networking options
@@ -51,27 +45,32 @@
           }
         ];
       };
+      ens19 = {
+        ipv4.addresses = [
+          {
+            address = "185.98.25.193";
+            prefixLength = 31;
+          }
+        ];
+        ipv6.addresses = [
+          {
+            address = "2a14:d100:0:1032::100";
+            prefixLength = 64;
+          }
+        ];
+      };
     };
     defaultGateway6 = {
       address = "2a14:d107:1:c::1";
       interface = "ens18";
     };
+    defaultGateway = {
+      address = "185.98.25.192";
+      interface = "ens19";
+    };
   };
   services.resolved = {
     enable = true;
-    settings.Resolve = {
-      Cache = "no-negative";
-      DNSSEC = "false";
-      DNSOverTLS = "opportunistic";
-      DNS = [
-        "2001:4860:4860::6464#dns64.dns.google"
-        "2001:4860:4860::64#dns64.dns.google"
-      ];
-      FallbackDNS = [
-        "2620:fe::fe#dns.quad9.net"
-        "2620:fe::9#dns.quad9.net"
-      ];
-    };
   };
 
   # host specific packages
@@ -85,6 +84,7 @@
     trusted-public-keys = [ "tranquil.cachix.org-1:PoO+mGL6a6LcJiPakMDHN4E218/ei/7v2sxeDtNkSRg=" ];
   };
   services.qemuGuest.enable = true;
+  services.openssh.ports = [ 2222 ]; # knot-rs should listen on port 22 (see ./services.nix)
 
   # Initial NixOS Version, do *not* change.
   # For more information, see `man configuration.nix`
