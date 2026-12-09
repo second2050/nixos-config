@@ -261,11 +261,12 @@ in
       description = cfg.user.fullname;
       isNormalUser = true;
       extraGroups = [
-        "wheel" # set user as admin
+        "audio"
+        "libvirtd"
+        "lp"
         "networkmanager"
         "scanner"
-        "lp"
-        "libvirtd"
+        "wheel" # set user as admin
       ];
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFlAc7SsDm9n72StyPmm6CJsLFCd14SOb/cXDoLxiKRN 0001 second2050@vault"
