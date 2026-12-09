@@ -157,7 +157,6 @@ in
         krfb # VNC screen sharing
         partitionmanager
         quasselClient # IRC
-        yakuake # Drop-Down Terminal
 
         # Applets
         applet-window-buttons6
@@ -167,7 +166,6 @@ in
         # Themes
         cobalt-icon-theme
         eleven-icon-theme
-        # inputs.darkly-qt.packages.${system}.darkly-qt5
         inputs.darkly-qt.packages.${system}.darkly-qt6
 
         # KWin Effects + Scripts
@@ -186,7 +184,6 @@ in
         # Misc. Applications
         contour
         goldwarden
-        libreoffice-qt
         mpd # as local backend for cantata
         pinentry-qt
         syncthing
