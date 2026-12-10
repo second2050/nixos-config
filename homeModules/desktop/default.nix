@@ -11,11 +11,11 @@ args@{
   ];
 
   home.packages = with pkgs; [
-    goldwarden
     kdePackages.breeze
     logseq
     pear-desktop
     pinentry-qt
+    rbw
     signal-desktop
     usbkvm
     wl-clipboard
@@ -38,9 +38,6 @@ args@{
   };
 
   systemd.user.sessionVariables = {
-    GOLDWARDEN_SOCKET_PATH = "${userHome}/.goldwarden.sock";
-    GOLDWARDEN_SSH_AUTH_SOCKET = "${userHome}/.goldwarden-ssh-agent.sock";
-    SSH_AUTH_SOCK = "${userHome}/.goldwarden-ssh-agent.sock";
     MOZ_ENABLE_WAYLAND = 1;
     MOZ_REMOTE_DBUS = 1;
   };
