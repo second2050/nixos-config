@@ -15,14 +15,15 @@
       pnpm_10_29_2 = final.pnpm_10;
     })
     (final: prev: {
+      # package source overrides
       contour = (
         prev.contour.overrideAttrs rec {
           version = "master" + "-" + builtins.substring 0 7 src.rev;
           src = final.fetchFromGitHub {
             owner = "contour-terminal";
             repo = "contour";
-            rev = "98f3d60eb5aac1afd45aa25602a09b773cbbed3f";
-            hash = "sha256-2mH/BlEnJLms++KniZNaZLDSl5JEpa8i2NLYdrm9oH8=";
+            rev = "6adc5717cd2aa64a9c3efff6b8599dd1b5b501c7";
+            hash = "sha256-JN2oWHHMHv22RvRG2vxWhRiefrJL4ayrRYPsAqWiZMQ=";
           };
           patches = [ ];
           cmakeFlags = prev.contour.cmakeFlags ++ [
